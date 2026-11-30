@@ -1,10 +1,68 @@
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion as Motion, AnimatePresence } from 'framer-motion';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import RegistrationCountdown from '../components/RegistrationCountdown';
 import { recruitmentFaqs } from '../data/recruitmentFaq';
 import './RecruitmentPage.css';
+
+const recruitmentSchedule = [
+  {
+    id: 'open-house',
+    name: 'Open House',
+    description: 'Meet every chapter',
+    tone: 'orange',
+    events: [
+      { day: 'Sat', date: 'Jan 23', detail: 'Group A · Night 1, Block 1', time: '7:30–10:00 p.m.' },
+      { day: 'Sun', date: 'Jan 24', detail: 'Group B · Night 2, Block 1', time: '7:30–10:00 p.m.' },
+      { day: 'Mon', date: 'Jan 25', detail: 'Group A · Night 1, Block 2', time: '7:30–10:00 p.m.' },
+      { day: 'Tue', date: 'Jan 26', detail: 'Group B · Night 2, Block 2', time: '7:30–10:00 p.m.' },
+    ],
+  },
+  {
+    id: 'first-round',
+    name: 'First Round',
+    description: 'Three nights',
+    tone: 'blue-light',
+    events: [
+      { day: 'Wed', date: 'Jan 27', detail: 'Night 1' },
+      { day: 'Thu', date: 'Jan 28', detail: 'Night 2' },
+      { day: 'Fri', date: 'Jan 29', detail: 'Night 3' },
+    ],
+  },
+  {
+    id: 'second-round',
+    name: 'Second Round',
+    description: 'Three nights',
+    tone: 'blue-medium',
+    events: [
+      { day: 'Sat', date: 'Jan 30', detail: 'Night 1' },
+      { day: 'Sun', date: 'Jan 31', detail: 'Night 2' },
+      { day: 'Mon', date: 'Feb 1', detail: 'Night 3' },
+    ],
+  },
+  {
+    id: 'third-round',
+    name: 'Third Round',
+    description: 'Three nights',
+    tone: 'blue-dark',
+    events: [
+      { day: 'Tue', date: 'Feb 2', detail: 'Night 1' },
+      { day: 'Wed', date: 'Feb 3', detail: 'Night 2' },
+      { day: 'Thu', date: 'Feb 4', detail: 'Night 3' },
+    ],
+  },
+  {
+    id: 'final-days',
+    name: 'Final Days',
+    description: 'Final Hours & Bid Day',
+    tone: 'navy',
+    events: [
+      { day: 'Fri', date: 'Feb 5', detail: 'Final Hours' },
+      { day: 'Sat', date: 'Feb 6', detail: 'Bid Day', accent: true },
+    ],
+  },
+];
 
 export default function RecruitmentPage() {
   const [openId, setOpenId] = useState(null);
@@ -46,10 +104,72 @@ export default function RecruitmentPage() {
           <section className="recruitment-page__overview" aria-labelledby="overview-title">
             <h2 id="overview-title">How recruitment works</h2>
             <p>
-              Recruitment gives you a chance to meet members, visit chapters, and decide where you
-              feel most at home. Chapters also use that time to get to know prospective members
-              before extending bids.
+              To participate in rush, you must{' '}
+              <a
+                href="https://uvaifc2027.mycampusdirector2.com/"
+                className="recruitment-page__overview-link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                register
+              </a>{' '}
+              through CampusDirector. You will receive all official invitations and bids through
+              the platform.
             </p>
+            <p>
+              Open House does not require an invitation. You will visit every chapter, meet
+              members, and get a feel for all of your options.
+            </p>
+            <p>
+              Every round after Open House is invitation-only. Invitations for the next round are
+              sent at the end of each round, narrowing your schedule as recruitment progresses.
+            </p>
+          </section>
+
+          <section className="recruitment-page__schedule" aria-labelledby="schedule-title">
+            <div className="recruitment-page__schedule-heading">
+              <div>
+                <p className="recruitment-page__eyebrow">January 23–February 6</p>
+                <h2 id="schedule-title">Spring 2027 schedule</h2>
+              </div>
+            </div>
+
+            <div className="recruitment-page__schedule-list">
+              {recruitmentSchedule.map((phase) => (
+                <section
+                  key={phase.id}
+                  className={`recruitment-page__schedule-phase recruitment-page__schedule-phase--${phase.tone}`}
+                  aria-labelledby={`${phase.id}-title`}
+                >
+                  <div className="recruitment-page__phase-label">
+                    <div>
+                      <h3 id={`${phase.id}-title`}>{phase.name}</h3>
+                      <p>{phase.description}</p>
+                    </div>
+                  </div>
+                  <ol
+                    className="recruitment-page__event-list"
+                    style={{ '--event-count': phase.events.length }}
+                  >
+                    {phase.events.map((event) => (
+                      <li
+                        key={`${event.date}-${event.detail}`}
+                        className={`recruitment-page__event ${event.accent ? 'recruitment-page__event--accent' : ''}`}
+                      >
+                        <p className="recruitment-page__event-date">
+                          <span>{event.day}</span>
+                          {event.date}
+                        </p>
+                        <p className="recruitment-page__event-detail">{event.detail}</p>
+                        {event.time && (
+                          <p className="recruitment-page__event-time">{event.time}</p>
+                        )}
+                      </li>
+                    ))}
+                  </ol>
+                </section>
+              ))}
+            </div>
           </section>
 
           <section className="recruitment-page__faq" aria-labelledby="faq-title">
@@ -93,7 +213,7 @@ export default function RecruitmentPage() {
                     </button>
                     <AnimatePresence initial={false}>
                       {isOpen && (
-                        <motion.div
+                        <Motion.div
                           id={`faq-answer-${faq.id}`}
                           className="recruitment-page__faq-answer-wrap"
                           initial={{ height: 0, opacity: 0 }}
@@ -114,7 +234,7 @@ export default function RecruitmentPage() {
                               </>
                             )}
                           </div>
-                        </motion.div>
+                        </Motion.div>
                       )}
                     </AnimatePresence>
                   </article>

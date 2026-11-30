@@ -101,6 +101,7 @@
 }
 
 .recruitment-page__overview h2,
+.recruitment-page__schedule h2,
 .recruitment-page__faq-heading,
 .recruitment-page__contact h2 {
   margin: 0 0 0.75rem;
@@ -115,6 +116,145 @@
   font-size: 1.05rem;
   line-height: 1.75;
   color: #343946;
+}
+
+.recruitment-page__overview p + p {
+  margin-top: 0.75rem;
+}
+
+.recruitment-page__overview-link {
+  color: var(--uva-blue);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--uva-orange);
+  text-underline-offset: 0.18em;
+}
+
+.recruitment-page__overview-link:hover {
+  color: var(--uva-orange);
+}
+
+/* Schedule */
+.recruitment-page__schedule {
+  margin-bottom: 4rem;
+}
+
+.recruitment-page__schedule-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.recruitment-page__schedule-heading h2 {
+  margin-bottom: 0;
+}
+
+.recruitment-page__eyebrow {
+  margin: 0 0 0.4rem;
+  color: var(--uva-orange);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.recruitment-page__schedule-heading > p {
+  max-width: 390px;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.recruitment-page__schedule-list {
+  border-top: 2px solid var(--uva-blue);
+}
+
+.recruitment-page__schedule-phase {
+  display: grid;
+  grid-template-columns: 145px minmax(0, 1fr);
+  border-bottom: 1px solid rgba(35, 45, 75, 0.2);
+}
+
+.recruitment-page__phase-label {
+  padding: 1.15rem 1rem 1.15rem 0;
+}
+
+.recruitment-page__phase-label h3 {
+  margin: 0;
+  color: var(--uva-blue);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.recruitment-page__phase-label p {
+  margin: 0.3rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.74rem;
+  line-height: 1.4;
+}
+
+.recruitment-page__event-list {
+  display: grid;
+  grid-template-columns: repeat(var(--event-count), minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recruitment-page__event {
+  min-width: 0;
+  min-height: 106px;
+  padding: 1.15rem 1rem;
+  border-left: 1px solid rgba(35, 45, 75, 0.14);
+  color: var(--uva-blue);
+}
+
+.recruitment-page__event-date,
+.recruitment-page__event-detail,
+.recruitment-page__event-time {
+  margin: 0;
+}
+
+.recruitment-page__event-date {
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.recruitment-page__event-date span {
+  display: block;
+  margin: 0 0 0.12rem;
+  color: var(--uva-orange);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.recruitment-page__event-detail {
+  margin-top: 0.65rem;
+  color: #4c5569;
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.recruitment-page__event-time {
+  margin-top: 0.2rem;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.recruitment-page__event--accent .recruitment-page__event-detail {
+  color: var(--uva-orange);
 }
 
 /* FAQ */
@@ -264,6 +404,56 @@
 
   .recruitment-page__overview {
     margin-bottom: 3rem;
+  }
+
+  .recruitment-page__schedule {
+    margin-bottom: 3rem;
+  }
+
+  .recruitment-page__schedule-heading {
+    display: block;
+  }
+
+  .recruitment-page__schedule-heading > p {
+    margin-top: 0.75rem;
+  }
+
+  .recruitment-page__schedule-phase {
+    grid-template-columns: 1fr;
+  }
+
+  .recruitment-page__phase-label {
+    padding: 1.15rem 0 0.8rem;
+  }
+
+  .recruitment-page__event-list {
+    grid-template-columns: 1fr;
+  }
+
+  .recruitment-page__event {
+    display: grid;
+    grid-template-columns: minmax(100px, 0.7fr) 1fr;
+    align-items: center;
+    min-height: 0;
+    padding: 0.8rem 0;
+    border-top: 1px solid rgba(35, 45, 75, 0.12);
+    border-left: 0;
+  }
+
+  .recruitment-page__event-date span {
+    display: inline;
+    margin-right: 0.35rem;
+  }
+
+  .recruitment-page__event-detail {
+    margin-top: 0;
+    text-align: right;
+  }
+
+  .recruitment-page__event-time {
+    grid-column: 2;
+    margin-top: 0.12rem;
+    text-align: right;
   }
 }
 
