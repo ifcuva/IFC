@@ -3,13 +3,6 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import './IFCJCPage.css';
 
-const DOCUMENTS = [
-  { label: 'Judiciary Committee Standards & Procedures', href: '/ifc-jc/ifcjc_standards.pdf', download: 'ifcjc_standards.pdf' },
-  { label: 'IFC Standards of Conduct', href: '/ifc-jc/ifcjc_standards_of_conduct.pdf', download: 'ifcjc_standards_of_conduct.pdf' },
-  { label: 'IFC Standards for Parties and Social Events', href: '/ifc-jc/inside_party_standards.pdf', download: 'inside_party_standards.pdf' },
-  { label: 'IFC Rush Regulation', href: '/ifc-jc/ifcjc_rush_regulations1.pdf', download: 'ifcjc_rush_regulations1.pdf' },
-];
-
 export default function IFCJCPage() {
   return (
     <>
@@ -61,23 +54,6 @@ export default function IFCJCPage() {
                 </a>
                 .
               </p>
-            </div>
-
-            <div className="ifcjc-card__section">
-              <h2 className="ifcjc-card__heading">Important Documents</h2>
-              <ul className="ifcjc-card__doc-list">
-                {DOCUMENTS.map((doc) => (
-                  <li key={doc.href}>
-                    <a
-                      href={doc.href}
-                      className="ifcjc-card__doc-link"
-                      download={doc.download}
-                    >
-                      {doc.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
             </div>
 
             <div className="ifcjc-card__section">

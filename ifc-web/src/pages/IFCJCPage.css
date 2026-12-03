@@ -96,39 +96,6 @@
   color: #c96300;
 }
 
-.ifcjc-card__heading {
-  margin: 0 0 1rem;
-  font-size: clamp(1.05rem, 2vw, 1.2rem);
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #232d4b;
-}
-
-.ifcjc-card__doc-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.ifcjc-card__doc-link {
-  display: inline-block;
-  font-size: 1rem;
-  color: #232d4b;
-  text-decoration: none;
-  padding: 0.4rem 0;
-  border-radius: 6px;
-  transition: color 0.2s, background 0.2s;
-}
-
-.ifcjc-card__doc-link:hover {
-  color: #e57200;
-  background: rgba(229, 114, 0, 0.06);
-}
-
 .ifcjc-card__contact {
   font-size: 1rem;
   color: #1a1a1a;

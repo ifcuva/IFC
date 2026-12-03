@@ -579,12 +579,25 @@ export const chapterContent = {
     ],
   },
   'Fiji': {
+    subtitle: 'Omicron Chapter',
     image: null,
-    details: [],
+    details: [
+      { label: 'President', value: 'Bryce Davitt', href: 'mailto:qgn2ya@virginia.edu' },
+      { label: 'Rush Chairs', value: 'Graham Fox, Aaron Rochman, and Hunter Nesbitt' },
+      { label: 'Alumni Chair', value: 'Alex Elias' },
+      { label: 'Philanthropy Chair', value: 'Charlie Heyworth' },
+      { label: 'Philanthropy', value: 'UVA Brain Institute' },
+      { label: 'Chapter Size as of Fall 2026', value: '75' },
+      { label: 'Date founded at University of Virginia', value: '1859' },
+    ],
     paragraphs: [
-      'Fiji is located at 128 Madison Lane. Additional chapter information is coming soon.',
+      'Established at the University of Virginia in 1859, the Omicron Chapter of Phi Gamma Delta is one of the oldest fraternities on Grounds. Our chapter has a long tradition of friendship, service and involvement in University life, and we are excited to have rejoined the Inter-Fraternity Council in the fall of 2026.',
+      'Today, our chapter is made up of men from a wide range of hometowns and areas of study. The house is home to a group of brothers who are as committed to one another as they are to their academics, athletics and activities on Grounds.',
+      'That commitment carries into the Charlottesville community. In 2026 alone, we raised over $20,000 through volunteer work and philanthropy for causes including the UVA Brain Institute. The friendships and standards we build at FIJI stay with us long after we leave the University.',
+      'Not for College Days Alone.',
     ],
     links: [
+      { label: 'Chapter Website', href: 'https://uvafiji.org/' },
       { label: 'National Website', href: 'https://www.phigam.org/' },
     ],
   },
