@@ -36,7 +36,10 @@ export default function RegistrationCountdown({ theme = 'light' }) {
   if (remaining.total === 0) {
     return (
       <div className={`registration-countdown registration-countdown--${theme}`}>
-        <p className="registration-countdown__deadline">Rush registration is closed.</p>
+        <p className="registration-countdown__deadline">
+          The registration deadline has passed, but you can still sign up for a limited time with
+          a $15 late fee.
+        </p>
       </div>
     );
   }
