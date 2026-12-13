@@ -26,7 +26,7 @@ export const welcomeBlocks = [
 ];
 
 export const rushCta = {
-  headline: 'Spring 2027 Rush Registration is open!',
+  headline: 'Last Chance Registration',
   buttonLabel: 'Learn more',
   href: '/recruitment',
 };

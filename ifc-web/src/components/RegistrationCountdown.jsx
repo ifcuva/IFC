@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import './RegistrationCountdown.css';
 
-const REGISTRATION_DEADLINE = new Date('2026-12-08T23:59:00-05:00');
+const REGISTRATION_DEADLINE = new Date('2026-12-31T23:59:00-05:00');
 
 function getTimeRemaining() {
   const total = Math.max(0, REGISTRATION_DEADLINE.getTime() - Date.now());
@@ -36,10 +36,7 @@ export default function RegistrationCountdown({ theme = 'light' }) {
   if (remaining.total === 0) {
     return (
       <div className={`registration-countdown registration-countdown--${theme}`}>
-        <p className="registration-countdown__deadline">
-          The registration deadline has passed, but you can still sign up for a limited time with
-          a $15 late fee.
-        </p>
+        <p className="registration-countdown__deadline">Rush registration is closed.</p>
       </div>
     );
   }
@@ -51,7 +48,7 @@ export default function RegistrationCountdown({ theme = 'light' }) {
       aria-label={`${remaining.days} days, ${remaining.hours} hours, ${remaining.minutes} minutes, and ${remaining.seconds} seconds until rush registration closes`}
     >
       <p className="registration-countdown__deadline">
-        Registration closes Tuesday, Dec. 8 at 11:59 p.m. ET
+        Registration closes Dec. 31 at 11:59 p.m. ET
       </p>
       <div className="registration-countdown__units" aria-hidden="true">
         {units.map(([key, label]) => (

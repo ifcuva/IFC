@@ -82,7 +82,7 @@ export default function RecruitmentPage() {
             <div className="recruitment-page__registration-top">
               <div>
                 <h2 id="registration-title" className="recruitment-page__registration-title">
-                  Register for Spring 2027 Rush
+                  Last Chance Registration
                 </h2>
               </div>
               <a
